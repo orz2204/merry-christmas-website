@@ -66,50 +66,48 @@
       </div>
     </section>
 
-    <!-- HERO: Boot Sequence + Scenic 3D Christmas Tree with Flying Santa -->
+    <!-- HERO: Giant Unified Tree & Cat Showcase FIRST, Boot Terminal BELOW -->
     <section id="boot" class="hero">
-      <div class="hero-grid">
-        <div class="reveal">
-          <div class="terminal-window" aria-label="Boot sequence terminal">
-            <div class="terminal-bar">
-              <div class="terminal-dots" aria-hidden="true">
-                <span class="d-red"></span>
-                <span class="d-ice"></span>
-                <span class="d-grn"></span>
-              </div>
-              <span>orz@winter-lab: ~/MERRY_CHRISTMAS.exe</span>
-            </div>
-            <div class="terminal-body">
-              <div id="bootLog" class="boot-log" role="status" aria-live="polite"></div>
-            </div>
-          </div>
+      <div class="viewport-frame hero-showcase reveal">
+        <div class="viewport-bar">
+          <span>canvas::winter_tree_and_cat</span>
+          <span id="modeTag" class="mode-tag">[MODE: ASCII]</span>
+        </div>
+        <div class="hero-canvas-wrap">
+          <canvas
+            id="treeCanvas"
+            width="805"
+            height="805"
+            title="Click tree to switch ASCII / Particle mode • Click cat to play • Drag to rotate"
+          ></canvas>
+        </div>
+        <div class="viewport-foot">
+          <span id="particleStat" class="stat">Rendering particles...</span>
+          <span>click cat: hop ♥ • click tree: mode • drag: rotate</span>
+        </div>
+      </div>
 
-          <div class="hero-title-block">
-            <h1 class="hero-title">MERRY<br />CHRISTMAS<span class="dot">.</span></h1>
-            <div class="hero-build">23.12.2026 | WINTER BUILD</div>
-            <p class="hero-sub">
-              May your algorithms converge, your bugs disappear, and your dreams compile successfully.
-            </p>
+      <div class="hero-lower reveal reveal-delay-1">
+        <div class="terminal-window" aria-label="Boot sequence terminal">
+          <div class="terminal-bar">
+            <div class="terminal-dots" aria-hidden="true">
+              <span class="d-red"></span>
+              <span class="d-ice"></span>
+              <span class="d-grn"></span>
+            </div>
+            <span>orz@winter-lab: ~/MERRY_CHRISTMAS.exe</span>
+          </div>
+          <div class="terminal-body">
+            <div id="bootLog" class="boot-log" role="status" aria-live="polite"></div>
           </div>
         </div>
 
-        <div class="viewport-frame reveal reveal-delay-1">
-          <div class="viewport-bar">
-            <span>canvas::winter_night_tree_3d</span>
-            <span id="modeTag" class="mode-tag">[MODE: ASCII]</span>
-          </div>
-          <div class="canvas-wrap">
-            <canvas
-              id="treeCanvas"
-              width="805"
-              height="805"
-              title="Click tree to switch ASCII / Particle mode • Drag to rotate"
-            ></canvas>
-          </div>
-          <div class="viewport-foot">
-            <span id="particleStat" class="stat">Rendering 65,000+ particles...</span>
-            <span>click: mode • drag: rotate</span>
-          </div>
+        <div class="hero-title-block">
+          <h1 class="hero-title">MERRY<br />CHRISTMAS<span class="dot">.</span></h1>
+          <div class="hero-build">23.12.2026 | WINTER BUILD</div>
+          <p class="hero-sub">
+            May your algorithms converge, your bugs disappear, and your dreams compile successfully.
+          </p>
         </div>
       </div>
     </section>
