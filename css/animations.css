@@ -1,0 +1,66 @@
+/* Subtle winter terminal animations — no RGB, no heavy neon */
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.blink {
+  animation: blink 1s steps(1, end) infinite;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  animation: fadeUp 0.55s ease both;
+}
+
+.reveal-delay-1 { animation-delay: 0.1s; }
+.reveal-delay-2 { animation-delay: 0.2s; }
+
+/* Gentle PCB trace signal pulse */
+@keyframes tracePulse {
+  0% { stroke-dashoffset: 64; opacity: 0.35; }
+  50% { opacity: 0.9; }
+  100% { stroke-dashoffset: 0; opacity: 0.35; }
+}
+
+.pcb-signal {
+  stroke-dasharray: 10 22;
+  animation: tracePulse 4.5s linear infinite;
+}
+
+.pcb-signal-slow {
+  stroke-dasharray: 6 26;
+  animation: tracePulse 6.5s linear infinite;
+}
+
+/* Soft star LED pulse on PCB */
+@keyframes ledPulse {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+
+.pcb-led {
+  animation: ledPulse 2.8s ease-in-out infinite;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .blink,
+  .reveal,
+  .pcb-signal,
+  .pcb-signal-slow,
+  .pcb-led {
+    animation: none;
+  }
+}

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MERRY_CHRISTMAS.exe — ORZ WINTER LAB</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/terminal.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>ORZ WINTER LAB</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#message">00.msg</a>
+        <a href="#boot">01.tree</a>
+        <a href="#wish">02.wish</a>
+        <a href="#cat">03.ascii_cat</a>
+        <a href="#author">04.author</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="shell">
+    <!-- TOP MESSAGE TO AUTHOR -->
+    <section id="message" class="msg-section reveal" aria-label="Send a message to orz">
+      <div class="panel">
+        <div class="panel-head">
+          <span>send_message.exe :: to orz ( orzist )</span>
+          <span class="dim">không cần đăng nhập mail</span>
+        </div>
+        <div class="panel-body">
+          <form id="msgForm" class="msg-form" autocomplete="off">
+            <input
+              id="msgName"
+              class="msg-input"
+              type="text"
+              name="name"
+              placeholder="Tên của bạn (tuỳ chọn)"
+            />
+            <input
+              id="msgBody"
+              class="msg-input"
+              type="text"
+              name="message"
+              placeholder="Nhập lời nhắn gửi cho orz..."
+              required
+            />
+            <button id="msgSubmit" class="msg-btn" type="submit">Gửi ↵</button>
+          </form>
+          <div class="msg-meta-row">
+            <span id="msgStatus" class="msg-status">Ready to transmit.</span>
+            <span class="dim">github pages ready</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HERO: Boot Sequence + Scenic 3D Christmas Tree with Flying Santa -->
+    <section id="boot" class="hero">
+      <div class="hero-grid">
+        <div class="reveal">
+          <div class="terminal-window" aria-label="Boot sequence terminal">
+            <div class="terminal-bar">
+              <div class="terminal-dots" aria-hidden="true">
+                <span class="d-red"></span>
+                <span class="d-ice"></span>
+                <span class="d-grn"></span>
+              </div>
+              <span>orz@winter-lab: ~/MERRY_CHRISTMAS.exe</span>
+            </div>
+            <div class="terminal-body">
+              <div id="bootLog" class="boot-log" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="hero-title-block">
+            <h1 class="hero-title">MERRY<br />CHRISTMAS<span class="dot">.</span></h1>
+            <div class="hero-build">23.12.2026 | WINTER BUILD</div>
+            <p class="hero-sub">
+              May your algorithms converge, your bugs disappear, and your dreams compile successfully.
+            </p>
+          </div>
+        </div>
+
+        <div class="viewport-frame reveal reveal-delay-1">
+          <div class="viewport-bar">
+            <span>canvas::winter_night_tree_3d</span>
+            <span id="modeTag" class="mode-tag">[MODE: ASCII]</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas
+              id="treeCanvas"
+              width="805"
+              height="805"
+              title="Click tree to switch ASCII / Particle mode • Drag to rotate"
+            ></canvas>
+          </div>
+          <div class="viewport-foot">
+            <span id="particleStat" class="stat">Rendering 65,000+ particles...</span>
+            <span>click: mode • drag: rotate</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE GIFT BOX: WISH REVEAL (between Hero & ASCII Cat) -->
+    <section id="wish" class="section reveal reveal-delay-1">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">02 // Gift Message</div>
+          <h2 class="section-title">open_gift_wish.exe</h2>
+        </div>
+        <div class="section-meta">STATUS: CLICK GIFT BOX TO UNLOCK</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span>special_wish.txt</span>
+          <span id="wishBadge" class="badge">LOCKED</span>
+        </div>
+        <div class="wish-box-stage">
+          <button type="button" id="giftTrigger" class="gift-trigger" aria-expanded="false" aria-controls="wishCard">
+<pre class="gift-ascii" aria-hidden="true">      <span class="rib">(\_/)</span>
+    <span class="rib">.-`===`-.</span>
+ .--`-------`--.
+|      <span class="rib">|||</span>      |
+|      <span class="rib">|||</span>      |
+'------<span class="rib">|||</span>------'
+|      <span class="rib">|||</span>      |
+|      <span class="rib">|||</span>      |
+'------<span class="rib">===</span>------'</pre>
+            <span class="gift-hint">[ nhấn vào hộp quà để mở lời chúc ]</span>
+          </button>
+
+          <article id="wishCard" class="wish-card" hidden>
+            <div class="wish-card-head">
+              <span class="primary">decrypted :: christmas_wish_2026</span>
+              <button type="button" id="wishClose" class="wish-close-btn">đóng hộp quà</button>
+            </div>
+            <p class="wish-card-text">
+              Wishing you a warm and wonderful Christmas! I hope you stay healthy, happy, and surrounded by lots of beautiful moments. May all your hard work pay off, your plans go smoothly, and your wishes gradually come true. I hope the coming year brings you new opportunities, unforgettable memories, and countless reasons to smile.
+            </p>
+            <p class="wish-card-sign">Merry Christmas! 😑👩‍🦽</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MASCOT: CUTE ANIMATED ASCII CAT -->
+    <section id="cat" class="section reveal reveal-delay-1">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">03 // Mascot</div>
+          <h2 class="section-title">gift_box_cat.ascii</h2>
+        </div>
+        <div class="section-meta">INTERACTIVE • MOVE CURSOR / CLICK TO PET</div>
+      </div>
+
+      <div class="cat-grid">
+        <div class="viewport-frame">
+          <div class="viewport-bar">
+            <span>@orz.ascii :: cat_in_box</span>
+            <span id="catMoodTag" class="mode-tag">[MOOD: COZY]</span>
+          </div>
+          <div class="cat-canvas-wrap">
+            <canvas id="catCanvas" title="Move cursor to play • Click to pet the cat!"></canvas>
+          </div>
+          <div class="viewport-foot">
+            <span id="catStat" class="stat">frame 0  glyphs 0  t 0.00s</span>
+            <span>click: pet ♥</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <span>cat_monitor.log</span>
+            <span class="badge">ALIVE</span>
+          </div>
+          <div class="panel-body">
+            <div class="analysis-list">
+              <div class="analysis-row">
+                <span class="muted">Species:</span>
+                <span class="primary">Felis catus</span>
+              </div>
+              <div class="analysis-row">
+                <span class="muted">Container:</span>
+                <span class="text">gift_box_2026</span>
+              </div>
+              <div class="analysis-row">
+                <span class="muted">Eye tracking:</span>
+                <span class="accent">ENABLED</span>
+              </div>
+              <div class="analysis-row">
+                <span class="muted">Purr loop:</span>
+                <span class="accent">O(∞) cozy</span>
+              </div>
+              <div class="analysis-row">
+                <span class="muted">Pets received:</span>
+                <span id="catPetCount" class="primary">0</span>
+              </div>
+            </div>
+            <p class="muted" style="margin-top: 18px; font-family: var(--font-mono); font-size: 12px; line-height: 1.65;">
+              // Move your mouse across the viewport to make the cat watch the cursor, or click to pet it for a hop, wave, happy eyes &amp; floating ASCII hearts.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUTHOR & HOT ASCII COFFEE -->
+    <section id="author" class="section reveal reveal-delay-2">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">04 // Author &amp; Fuel</div>
+          <h2 class="section-title">orz ( orzist )</h2>
+        </div>
+        <div class="section-meta">FUEL: HOT_COFFEE.ASCII • 84°C</div>
+      </div>
+
+      <div class="author-grid">
+        <div class="viewport-frame">
+          <div class="viewport-bar">
+            <span>canvas::hot_coffee.ascii</span>
+            <span class="mode-tag">[TEMP: <span id="coffeeTemp">84°C</span>]</span>
+          </div>
+          <div class="coffee-canvas-wrap">
+            <canvas id="coffeeCanvas" title="Click the mug to swirl &amp; release more steam!"></canvas>
+          </div>
+          <div class="viewport-foot">
+            <span class="stat">steam::curling</span>
+            <span>click: swirl ☕</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <span>author.profile</span>
+            <span class="badge">VERIFIED</span>
+          </div>
+          <div class="panel-body">
+            <div class="author-handle">orz <span class="alias">( orzist )</span></div>
+            <p class="author-bio">
+              From algorithms to circuits, from curiosity to creation. Compiled with warm winter coffee, clean code, and late-night problem solving.
+            </p>
+            <div class="analysis-list">
+              <div class="analysis-row">
+                <span class="muted">Handle:</span>
+                <span class="primary">orz ( orzist )</span>
+              </div>
+              <div class="analysis-row">
+                <span class="muted">Focus:</span>
+                <span class="text">CS / CE / Competitive Programming</span>
+              </div>
+              <div class="analysis-row">
+                <span class="muted">Primary Stack:</span>
+                <span class="accent">C++ • Python • Web • Circuits</span>
+              </div>
+              <div class="analysis-row">
+                <span class="muted">Coffee Swirls:</span>
+                <span id="coffeeSips" class="primary">0</span>
+              </div>
+              <div class="analysis-row">
+                <span class="muted">Status:</span>
+                <span class="accent">Stay curious. Keep building.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <div class="footer-rule" aria-hidden="true">──────────────────────────────────────</div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <p>Built with curiosity, caffeine and C++.</p>
+        <p class="footer-brand">ORZ SYSTEMS</p>
+        <p>Christmas Build 2026</p>
+      </div>
+      <div class="footer-col">
+        <p>MIT Licensed.</p>
+        <p>No warranties. Only warm wishes.</p>
+        <p>© 2026 orz ( orzist )</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/engine.js"></script>
+  <script src="js/christmas-tree.js"></script>
+  <script src="js/ascii-cat.js"></script>
+  <script src="js/ascii-coffee.js"></script>
+  <script src="js/snow.js"></script>
+  <script src="js/message-form.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
